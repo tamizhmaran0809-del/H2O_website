@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .hero-split { grid-template-columns: 1fr !important; }
+  .hero-meter-wrap { order: -1; margin: 0 auto 20px; }
+  .stats-row { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-h: 68px; }
+  .section-pad { padding: 60px 0; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .float-stack { right: 14px; bottom: 14px; }
+  .fab { width: 50px; height: 50px; }
+  .fab svg { width: 22px; height: 22px; }
+  .service-detail-grid { grid-template-columns: 1fr !important; }
+  .about-split { grid-template-columns: 1fr !important; }
+  .contact-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 560px) {
+  .container { padding: 0 18px; }
+  .stats-row { grid-template-columns: 1fr 1fr !important; }
+  .brand small { display: none; }
+  #live-toast { left: 14px; right: 14px; max-width: none; }
+  .modal-box { padding: 26px 20px; }
+}

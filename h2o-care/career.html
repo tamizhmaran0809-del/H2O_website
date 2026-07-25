@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers | Join H2O Care Technologies</title>
+<meta name="description" content="Explore open positions at H2O Care Technologies — RO technicians, engineers and support roles across Tamil Nadu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%230891B2%22 d=%22M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.5-3-7-7-13z%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="preloader-mount"></div>
+<div id="scroll-progress-mount"></div>
+<header class="site-header"></header>
+<div id="mobile-menu-mount"></div>
+
+<main>
+  <section class="breadcrumb-bar">
+    <div class="bubble-field"></div>
+    <div class="container">
+      <h1>Careers at H2O Care</h1>
+      <div class="crumbs"><a href="index.html">Home</a><span>/</span>Career</div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Join Our Team</span>
+        <h2>Build Your Career With Us</h2>
+        <p>We're growing across Tamil Nadu and always looking for skilled, customer-focused people.</p>
+      </div>
+      <div id="jobs-list" style="display:grid; gap:20px;"></div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-tint">
+    <div class="container" style="max-width:640px;">
+      <div class="card" style="padding:36px;">
+        <h3 style="margin-bottom:6px;">Don't see a role that fits?</h3>
+        <p style="color:var(--text-soft); font-size:0.92rem; margin-bottom:22px;">Send us your resume anyway — we're always open to meeting great people.</p>
+        <form id="career-form">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" class="form-control" name="name" data-validate="name"><span class="field-error"></span></div>
+            <div class="form-group"><label>Phone <span class="req">*</span></label><input type="tel" class="form-control" name="phone" data-validate="phone"><span class="field-error"></span></div>
+          </div>
+          <div class="form-group"><label>Email <span class="req">*</span></label><input type="email" class="form-control" name="email" data-validate="email"><span class="field-error"></span></div>
+          <div class="form-group"><label>Role Interested In</label><input type="text" class="form-control" name="role" placeholder="e.g. RO Technician"></div>
+          <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"></footer>
+<div id="float-mount"></div>
+<div id="global-modals-mount"></div>
+<script src="js/data.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const el = document.getElementById("jobs-list");
+    if (el && typeof JOBS !== "undefined") {
+      el.innerHTML = JOBS.map(j => `
+        <div class="card job-card reveal">
+          <div>
+            <h3>${j.title}</h3>
+            <p style="color:var(--text-soft); font-size:0.88rem; margin-top:4px;">${j.type} · ${j.location}</p>
+            <div class="job-tags">${j.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+          <a href="#career-form" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>`).join("");
+    }
+    const form = document.getElementById("career-form");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.H2O_openModal?.("contact-success-modal");
+      form.reset();
+    });
+  });
+</script>
+</body>
+</html>

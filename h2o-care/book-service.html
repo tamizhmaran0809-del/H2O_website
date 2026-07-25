@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Service | H2O Care Technologies</title>
+<meta name="description" content="Book RO installation, repair, maintenance or AMC service online in minutes with H2O Care Technologies.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%230891B2%22 d=%22M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.5-3-7-7-13z%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="preloader-mount"></div>
+<div id="scroll-progress-mount"></div>
+<header class="site-header"></header>
+<div id="mobile-menu-mount"></div>
+
+<main>
+  <section class="breadcrumb-bar">
+    <div class="bubble-field"></div>
+    <div class="container">
+      <h1>Book a Service</h1>
+      <div class="crumbs"><a href="index.html">Home</a><span>/</span>Book Service</div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container" style="max-width:760px;">
+      <div class="step-indicator">
+        <div class="step active"><div class="circle">1</div><span class="label">Service</span></div>
+        <div class="step"><div class="circle">2</div><span class="label">Schedule</span></div>
+        <div class="step"><div class="circle">3</div><span class="label">Details</span></div>
+      </div>
+
+      <div class="card" style="padding:40px;">
+        <form id="booking-form">
+          <div class="form-step">
+            <h3 style="margin-bottom:20px;">Which service do you need?</h3>
+            <div class="form-group">
+              <label>Service Type <span class="req">*</span></label>
+              <select class="form-control" name="service" data-validate="service" id="booking-service-select">
+                <option value="">Select a service</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label>Booking Type</label>
+              <select class="form-control" name="bookingType">
+                <option value="standard">Standard Booking</option>
+                <option value="emergency">Emergency Service</option>
+                <option value="testing">Free Water Testing</option>
+                <option value="amc">AMC Renewal</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" data-next-step>Next: Schedule</button>
+          </div>
+
+          <div class="form-step" style="display:none;">
+            <h3 style="margin-bottom:20px;">When should we visit?</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Preferred Date <span class="req">*</span></label>
+                <input type="date" class="form-control" name="date" data-validate="date">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label>Preferred Time <span class="req">*</span></label>
+                <select class="form-control" name="time" data-validate="time">
+                  <option value="">Select time slot</option>
+                  <option>9:00 AM – 11:00 AM</option>
+                  <option>11:00 AM – 1:00 PM</option>
+                  <option>2:00 PM – 4:00 PM</option>
+                  <option>4:00 PM – 6:00 PM</option>
+                  <option>6:00 PM – 8:00 PM</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="btn btn-ghost" data-prev-step>Back</button>
+              <button type="button" class="btn btn-primary" data-next-step>Next: Your Details</button>
+            </div>
+          </div>
+
+          <div class="form-step" style="display:none;">
+            <h3 style="margin-bottom:20px;">Your contact details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name <span class="req">*</span></label>
+                <input type="text" class="form-control" name="name" data-validate="name">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label>Phone Number <span class="req">*</span></label>
+                <input type="tel" class="form-control" name="phone" data-validate="phone">
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" class="form-control" name="email" data-validate="email">
+              <span class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label>Full Address <span class="req">*</span></label>
+              <textarea class="form-control" name="address" data-validate="address" placeholder="House/Flat No., Street, Area, City, Pincode"></textarea>
+              <span class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label>Additional Notes</label>
+              <textarea class="form-control" name="notes" placeholder="Any specific issue or brand details (optional)"></textarea>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="btn btn-ghost" data-prev-step>Back</button>
+              <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"></footer>
+<div id="float-mount"></div>
+<div id="global-modals-mount"></div>
+<script src="js/data.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sel = document.getElementById("booking-service-select");
+    if (sel && typeof SERVICES !== "undefined") {
+      SERVICES.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.name; opt.textContent = s.name;
+        sel.appendChild(opt);
+      });
+      const params = new URLSearchParams(location.search);
+      const type = params.get("type");
+      if (type === "emergency") document.querySelector('[name="bookingType"]').value = "emergency";
+      if (type === "testing") document.querySelector('[name="bookingType"]').value = "testing";
+    }
+    // Prevent past-date selection
+    const dateInput = document.querySelector('[name="date"]');
+    if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
+  });
+</script>
+</body>
+</html>

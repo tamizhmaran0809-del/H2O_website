@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RO Services | Installation, Repair, AMC &amp; More | H2O Care Technologies</title>
+<meta name="description" content="Explore our complete range of RO water purifier services — installation, repair, maintenance, filter replacement, membrane service, AMC and emergency support.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%230891B2%22 d=%22M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.5-3-7-7-13z%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div id="preloader-mount"></div>
+<div id="scroll-progress-mount"></div>
+<header class="site-header"></header>
+<div id="mobile-menu-mount"></div>
+
+<main>
+  <section class="breadcrumb-bar">
+    <div class="bubble-field"></div>
+    <div class="container">
+      <h1>Our Services</h1>
+      <div class="crumbs"><a href="index.html">Home</a><span>/</span>Services</div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Complete Coverage</span>
+        <h2>Every RO Service You'll Ever Need</h2>
+        <p>Search or filter by category to find exactly what you're looking for.</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="service-search" placeholder="Search services e.g. membrane, UV, AMC...">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+
+      <div class="filter-bar" id="service-filters">
+        <button class="filter-chip active" data-filter-cat="all">All Services</button>
+        <button class="filter-chip" data-filter-cat="installation">Installation</button>
+        <button class="filter-chip" data-filter-cat="repair">Repair</button>
+        <button class="filter-chip" data-filter-cat="maintenance">Maintenance</button>
+        <button class="filter-chip" data-filter-cat="filters">Filters</button>
+        <button class="filter-chip" data-filter-cat="membrane">Membrane</button>
+        <button class="filter-chip" data-filter-cat="uv">UV</button>
+        <button class="filter-chip" data-filter-cat="uf">UF</button>
+        <button class="filter-chip" data-filter-cat="pump">Pump</button>
+        <button class="filter-chip" data-filter-cat="motor">Motor</button>
+        <button class="filter-chip" data-filter-cat="softener">Softener</button>
+        <button class="filter-chip" data-filter-cat="commercial">Commercial</button>
+        <button class="filter-chip" data-filter-cat="industrial">Industrial</button>
+        <button class="filter-chip" data-filter-cat="amc">AMC</button>
+        <button class="filter-chip" data-filter-cat="emergency">Emergency</button>
+      </div>
+
+      <div class="grid-4" id="services-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"></footer>
+<div id="float-mount"></div>
+<div id="global-modals-mount"></div>
+
+<!-- Service Detail Modal -->
+<div class="modal-overlay" id="service-detail-modal">
+  <div class="modal-box" style="max-width:820px;">
+    <button class="modal-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="sd-body"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+<script>
+  function serviceCard(s) {
+    return `
+    <div class="card service-card tilt-card" data-cat="${s.cat}" data-name="${s.name.toLowerCase()}" id="${s.id}">
+      <div class="tilt-glow"></div>
+      <div class="thumb">
+        <img class="lazy" data-src="${s.img}" alt="${s.name}" loading="lazy">
+        <span class="icon-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L2 19l3 3 7.3-7.3a4 4 0 0 0 5.4-5.4z"/></svg></span>
+      </div>
+      <div class="body">
+        <h3>${s.name}</h3>
+        <p class="desc">${s.short}</p>
+        <div class="service-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>${s.duration}</span></div>
+        <div class="card-foot">
+          <button class="btn btn-ghost btn-sm" data-view-service="${s.id}">Learn More</button>
+          <a href="book-service.html" class="btn btn-primary btn-sm">Book</a>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function bindLazy(scope) {
+    scope.querySelectorAll("img.lazy").forEach(img => {
+      const obs = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; e.target.onload=()=>e.target.classList.add("loaded"); obs.unobserve(e.target);} }), {rootMargin:"150px"});
+      obs.observe(img);
+    });
+  }
+
+  function bindServiceButtons(scope) {
+    scope.querySelectorAll("[data-view-service]").forEach(btn => {
+      btn.addEventListener("click", () => openServiceDetail(btn.dataset.viewService));
+    });
+  }
+
+  function openServiceDetail(id) {
+    const s = SERVICES.find(x => x.id === id);
+    if (!s) return;
+    const modal = document.getElementById("service-detail-modal");
+    modal.querySelector(".sd-body").innerHTML = `
+      <div class="service-detail-grid">
+        <div>
+          <img src="${s.img}" alt="${s.name}" style="border-radius:var(--radius-lg); margin-bottom:16px;">
+          <span class="tag">${s.cat}</span>
+          <h3 style="margin:10px 0;">${s.name}</h3>
+          <p style="color:var(--text-soft);">${s.desc}</p>
+          <div class="service-meta" style="margin-top:14px;"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Duration: ${s.duration}</span></div>
+        </div>
+        <div>
+          <h4 style="font-size:1rem; margin-bottom:10px;">Key Benefits</h4>
+          <ul class="feature-list">${s.benefits.map(b => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>${b}</li>`).join("")}</ul>
+          <h4 style="font-size:1rem; margin:20px 0 4px;">Our Process</h4>
+          <div class="process-steps">
+            ${s.process.map((p, i) => `<div class="process-step"><div class="num">${i+1}</div><div>${p}</div></div>`).join("")}
+          </div>
+          <a href="book-service.html" class="btn btn-primary btn-block" style="margin-top:22px;">Book This Service</a>
+        </div>
+      </div>`;
+    window.H2O_openModal("service-detail-modal");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const grid = document.getElementById("services-grid");
+    const chips = document.querySelectorAll("[data-filter-cat]");
+    const searchInput = document.getElementById("service-search");
+    let activeCat = "all";
+
+    function render(list) {
+      if (!list.length) {
+        grid.innerHTML = `<div class="search-empty" style="grid-column:1/-1;">No services match your search.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(serviceCard).join("");
+      bindLazy(grid);
+      bindServiceButtons(grid);
+    }
+    function apply() {
+      const q = (searchInput.value || "").toLowerCase().trim();
+      let list = SERVICES;
+      if (activeCat !== "all") list = list.filter(s => s.cat === activeCat);
+      if (q) list = list.filter(s => s.name.toLowerCase().includes(q) || s.short.toLowerCase().includes(q) || s.cat.includes(q));
+      render(list);
+    }
+    chips.forEach(chip => chip.addEventListener("click", () => {
+      chips.forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeCat = chip.dataset.filterCat;
+      apply();
+    }));
+    searchInput.addEventListener("input", apply);
+    apply();
+
+    // Deep-link support: services.html#s1 opens that service detail
+    if (location.hash) {
+      const id = location.hash.replace("#", "");
+      setTimeout(() => openServiceDetail(id), 400);
+    }
+  });
+</script>
+</body>
+</html>
