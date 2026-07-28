@@ -14,7 +14,7 @@
     ["gallery.html", "Gallery"],
     ["testimonials.html", "Testimonials"],
     ["amc.html", "AMC"],
-    ["blog.html", "Blog"],
+    
     ["faq.html", "FAQ"],
     ["career.html", "Career"],
     ["contact.html", "Contact"],
